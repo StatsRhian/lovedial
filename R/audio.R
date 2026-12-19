@@ -4,7 +4,7 @@
 #' @param group The category the sound belongs to. This determines which sub-folder
 #'   of the inst/assets/audio directory to look in.
 play_audio <- function(sound, group = c("clue", "guess", "phone")) {
-  group <- match.arg(group)
+  group <- rlang::arg_match(group)
   
   audio_file <- system.file(
     "assets",

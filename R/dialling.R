@@ -30,9 +30,7 @@ give_clue <- function(person) {
 }
 
 dial_number <- function(person, is_guess = FALSE) {
-  if (!is.logical(is_guess)) {
-    cli::cli_abort("{.var is_guess} must be TRUE or FALSE")
-  }
+  rlang::check_bool(is_guess)
 
   digits <- strsplit(person@number, "")[[1]][-4]
 
