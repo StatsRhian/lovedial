@@ -1,5 +1,5 @@
-person <- S7::new_class(
-  "person",
+Person <- S7::new_class(
+  "Person",
   properties = list(
     name = S7::class_character,
     number = S7::class_character,
@@ -20,7 +20,7 @@ person <- S7::new_class(
 make_people <- function(){
  people_objects <- purrr::pmap(
     people_meta,
-    \(...) do.call(person, list(...))
+    \(...) do.call(Person, list(...))
   )  |>
     purrr::set_names(people_meta$name)
   people_objects
@@ -29,7 +29,7 @@ make_people <- function(){
 
 #' Call a person
 #'
-#' @param person A person object.
+#' @param person A Person object.
 #' @param ... Additional arguments passed to methods.
 #' @export
 dial <- S7::new_generic(
@@ -37,35 +37,33 @@ dial <- S7::new_generic(
   dispatch_args = "person"
 )
 
-S7::method(dial, person) <- function(person) {
+S7::method(dial, Person) <- function(person) {
   give_clue(person)
 }
 
 #' Guess a person
 #'
-#' @param person A person object.
-#' @param ... Additional arguments passed to methods.
+#' @inheritParams dial
 #' @export
 guess <- S7::new_generic(
   "guess",
   dispatch_args = "person"
 )
 
-S7::method(guess, person) <- function(person) {
+S7::method(guess, Person) <- function(person) {
   guess_response(person)
 }
 
 #' Eliminate a person
 #'
-#' @param person A person object.
-#' @param ... Additional arguments passed to methods.
+#' @inheritParams dial
 #' @export
 eliminate <- S7::new_generic(
   "eliminate",
   dispatch_args = "person"
 )
 
-S7::method(eliminate, person) <- function(person) {
+S7::method(eliminate, Person) <- function(person) {
   .game$board <- .game$board |>
     dplyr::filter(name != person@name)
 }

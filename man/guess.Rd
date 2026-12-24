@@ -7,7 +7,7 @@
 guess(person, ...)
 }
 \arguments{
-\item{person}{A person object.}
+\item{person}{A Person object.}
 
 \item{...}{Additional arguments passed to methods.}
 }
