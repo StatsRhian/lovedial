@@ -1,10 +1,10 @@
 Package: lovedial
 Type: Package
-Title: Lovedial 
-Version: 0.1.0
+Title: Lovedial
+Version: 0.1.1
 Authors@R: person(
     "Rhian", "Davies",
-    email = "statsrhian@gmail.com", 
+    email = "statsrhian@gmail.com",
     role = c("aut", "cre"))
 Description: Guess who likes you in this secret admirer phone game.
 License: GPL (>= 3)
@@ -12,10 +12,10 @@ URL: https://statsrhian.github.io/lovedial/
 BugReports: https://github.com/statsrhian/lovedial/issues
 Encoding: UTF-8
 LazyData: true
-Depends: 
+Depends:
     R (>= 4.1)
 Config/roxygen2/version: 8.1.1
-Imports: 
+Imports:
     cli,
     dplyr,
     glue,
