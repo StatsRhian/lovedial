@@ -1,20 +1,20 @@
-  person <- S7::new_class(
-    "person",
-    properties = list(
-      name = S7::class_character,
-      number = S7::class_character,
-      location =S7::class_character,
-      sports = S7::class_character,
-      food = S7::class_character,
-      wearing = S7::class_character,
-      gives = S7::class_character,
-      clue = S7::class_character,
-      admirer = S7::new_property(
-        S7::class_logical,
-        default = FALSE
-      )
+person <- S7::new_class(
+  "person",
+  properties = list(
+    name = S7::class_character,
+    number = S7::class_character,
+    location = S7::class_character,
+    sports = S7::class_character,
+    food = S7::class_character,
+    wearing = S7::class_character,
+    gives = S7::class_character,
+    clue = S7::class_character,
+    admirer = S7::new_property(
+      S7::class_logical,
+      default = FALSE
     )
   )
+)
 
 #' Creates a list of 24 people from the people_meta
 make_people <- function(){
